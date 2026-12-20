@@ -1,5 +1,6 @@
 package com.pacal.share.dao;
 
+import com.pacal.share.entity.dto.DataSummaryDTO;
 import com.pacal.share.entity.dto.IdCountDTO;
 import com.pacal.share.entity.po.UserPostCommentPO;
 import org.apache.ibatis.annotations.Mapper;
@@ -48,4 +49,12 @@ public interface UserPostCommentDao {
 
     int countForAudit(@Param("status") String status,
                       @Param("keyword") String keyword);
+
+    /** 用户数据总结: 近一年内各月评论数(type=yyyy-MM, value=数量), 时间区间在SQL中计算 */
+    List<DataSummaryDTO> countRecentMonthlyByUserId(@Param("userId") Integer userId,
+                                                    @Param("status") String status);
+
+    /** 用户数据总结: 近一个月内各天评论数(type=yyyy-MM-dd, value=数量), 时间区间在SQL中计算 */
+    List<DataSummaryDTO> countRecentDailyByUserId(@Param("userId") Integer userId,
+                                                  @Param("status") String status);
 }

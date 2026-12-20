@@ -106,4 +106,24 @@
             </if>
         </where>
     </select>
+
+    <select id="countRecentMonthlyByUserId"
+            resultType="com.pacal.share.entity.dto.DataSummaryDTO">
+        SELECT DATE_FORMAT(create_time, '%Y-%m') AS type, COUNT(1) AS value
+        FROM user_post_comment
+        WHERE user_id = #{userId}
+        <if test="status != null and status != ''">AND status = #{status}</if>
+        AND create_time &gt;= DATE_FORMAT(DATE_SUB(NOW(), INTERVAL 1 YEAR), '%Y-%m-%d %H:%i:%s')
+        GROUP BY type
+    </select>
+
+    <select id="countRecentDailyByUserId"
+            resultType="com.pacal.share.entity.dto.DataSummaryDTO">
+        SELECT DATE_FORMAT(create_time, '%Y-%m-%d') AS type, COUNT(1) AS value
+        FROM user_post_comment
+        WHERE user_id = #{userId}
+        <if test="status != null and status != ''">AND status = #{status}</if>
+        AND create_time &gt;= DATE_FORMAT(DATE_SUB(NOW(), INTERVAL 1 MONTH), '%Y-%m-%d %H:%i:%s')
+        GROUP BY type
+    </select>
 </mapper>

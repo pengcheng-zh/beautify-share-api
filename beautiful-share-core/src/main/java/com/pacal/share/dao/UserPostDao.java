@@ -1,5 +1,6 @@
 package com.pacal.share.dao;
 
+import com.pacal.share.entity.dto.DataSummaryDTO;
 import com.pacal.share.entity.po.UserPostPO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -60,4 +61,12 @@ public interface UserPostDao {
                       @Param("keyword") String keyword);
 
     void increaseCommentCount(@Param("postId") Integer postId);
+
+    /** 用户数据总结: 近一年内各月发文数(type=yyyy-MM, value=数量), 时间区间在SQL中计算 */
+    List<DataSummaryDTO> countRecentMonthlyByUserId(@Param("userId") Integer userId,
+                                                    @Param("status") String status);
+
+    /** 用户数据总结: 近一个月内各天发文数(type=yyyy-MM-dd, value=数量), 时间区间在SQL中计算 */
+    List<DataSummaryDTO> countRecentDailyByUserId(@Param("userId") Integer userId,
+                                                  @Param("status") String status);
 }

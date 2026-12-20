@@ -26,8 +26,6 @@ import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.bouncycastle.cert.ocsp.Req;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -137,7 +135,7 @@ public class PostService {
     public ListVO<UserPostVO> feedPosts(CommonListRequest req) {
         int viewerId = RequestUtil.getUserIdInt();
         String status = ApproveStatusEnum.APPROVED.status;
-        List<UserPostPO> posts = userPostDao.queryFeed( req.getKeyword(), null, status,
+        List<UserPostPO> posts = userPostDao.queryFeed( req.getKeyword(), req.getUserId(), status,
                 req.getPageSize(), req.getOffset() );
 
         return ListVO.of( 0, req.getPageIndex(), req.getPageSize(),
@@ -264,7 +262,12 @@ public class PostService {
 
         Map<Integer, List<UserSimpleVO>> userSimpleVOListMap = new HashMap<>();
         postLikePos.forEach( likePO -> {
-            userSimpleVOListMap.computeIfAbsent( likePO.getPostId(), k -> new ArrayList<>() ).add( UserSimpleVO.from( userPOMap.get( likePO.getUserId() ) ) );
+            UserPO likeUser = userPOMap.get( likePO.getUserId() );
+            // 点赞记录对应的用户已被删除, 跳过
+            if ( Objects.isNull( likeUser ) ) {
+                return;
+            }
+            userSimpleVOListMap.computeIfAbsent( likePO.getPostId(), k -> new ArrayList<>() ).add( UserSimpleVO.from( likeUser ) );
         } );
 
         return userSimpleVOListMap;

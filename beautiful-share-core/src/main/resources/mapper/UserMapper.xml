@@ -11,13 +11,14 @@
         <result column="wx_open_id" property="wxOpenId"/>
         <result column="role_id" property="roleId"/>
         <result column="gender" property="gender"/>
+        <result column="description" property="description"/>
         <result column="status" property="status"/>
         <result column="last_login_time" property="lastLoginTime"/>
         <result column="create_time" property="createTime"/>
     </resultMap>
 
     <sql id="userColumns">
-        id, username, avatar, wx_union_id, wx_open_id, role_id, gender, status,
+        id, username, avatar, wx_union_id, wx_open_id, role_id, gender, description, status,
         last_login_time, create_time
     </sql>
 

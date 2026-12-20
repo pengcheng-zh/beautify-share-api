@@ -4,6 +4,7 @@ import lombok.Data;
 
 @Data
 public class CommonListRequest {
+    private Integer userId;
     /** 页码,从 1 开始 */
     private Integer page = 1;
     /** 页大小 */
